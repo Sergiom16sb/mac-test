@@ -2,8 +2,12 @@ name: test
 on: [push, workflow_dispatch]
 permissions: {}
 jobs:
-  mac:
-    runs-on: macos-15
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
-      - run: sw_vers && uname -m
+      - run: uname -sm
